@@ -1,0 +1,4 @@
+obj-y += ecdc_serviceman.o ecdc_genlserver.o  ecdc_panrpc.o llt_distribute.o
+
+subdir-ccflags-y := -Wno-error
+subdir-ccflags-y += -I$(srctree)/drivers/hisi/modem/include/tools
