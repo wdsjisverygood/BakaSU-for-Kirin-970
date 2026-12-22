@@ -1,4 +1,6 @@
-# Linux 4.9.148 for Huawei P20 (emily / Kirin 970)
+# Linux 4.9.148 root kernel for Kirin 970 (BakaSU + SUSFS)
+
+[中文](README_CN.md)
 
 Linux 4.9.148 root kernel for Kirin 970 devices on an EMUI 9 base. It is the kernel used by
 the unofficial Pixel Experience 13 build for the Huawei P20 (EML-AL00, codename emily).
