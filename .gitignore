@@ -1,0 +1,17 @@
+
+# build artifacts
+.tmp_*
+*.o
+*.a
+*.cmd
+*.d
+vmlinux
+Image
+Image.gz
+System.map
+modules.order
+Module.symvers
+.config
+.config.old
+*.orig
+*.rej

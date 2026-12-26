@@ -1,16 +1,16 @@
-	.arch armv8-a+crc
+	.arch armv8-a
 	.file	"asm-offsets.c"
-// GNU C89 (Ubuntu 11.5.0-11ubuntu2.1) version 11.5.0 (aarch64-linux-gnu)
-//	compiled by GNU C version 11.5.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
+// GNU C99 (Ubuntu 11.4.0-1ubuntu1~22.04.4) version 11.4.0 (aarch64-linux-gnu)
+//	compiled by GNU C version 11.4.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.24-GMP
 
 // GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
-// options passed: -mlittle-endian -mgeneral-regs-only -mpc-relative-literal-loads -mabi=lp64 -g -O2 -std=gnu90 -fno-strict-aliasing -fno-common -fshort-wchar -fno-asynchronous-unwind-tables -fno-pic -fno-delete-null-pointer-checks -fstack-protector-strong -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -fno-strict-overflow -fno-merge-all-constants -fmerge-constants -fstack-check=no -fconserve-stack -fstack-protector-strong -fstack-clash-protection
+// options passed: -mlittle-endian -mgeneral-regs-only -mpc-relative-literal-loads -mabi=lp64 -g -O2 -std=gnu90 -std=gnu99 -fno-strict-aliasing -fno-common -fshort-wchar -fno-asynchronous-unwind-tables -fno-pic -fno-delete-null-pointer-checks -fstack-protector-strong -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -fno-strict-overflow -fno-merge-all-constants -fmerge-constants -fstack-check=no -fconserve-stack -fstack-protector-strong -fstack-clash-protection
 	.text
 .Ltext0:
 	.file 0 "/root/kbuild" "arch/arm64/kernel/asm-offsets.c"
 	.section	.text.startup,"ax",@progbits
 	.align	2
-	.p2align 4,,15
+	.p2align 4,,11
 	.global	main
 	.type	main, %function
 main:
@@ -557,7 +557,7 @@ main:
 	.4byte	.Ldebug_abbrev0
 	.uleb128 0x4
 	.4byte	.LASF18
-	.byte	0x1
+	.byte	0xc
 	.4byte	.LASF0
 	.4byte	.LASF1
 	.4byte	.LLRL0
@@ -890,16 +890,16 @@ main:
 	.string	"long unsigned int"
 .LASF8:
 	.string	"long long unsigned int"
+.LASF18:
+	.ascii	"GNU C99 11.4.0 -mlittle-endian -mgeneral-regs-only -mpc-rela"
+	.ascii	"tive-literal-loads -mabi=lp64 -g -O2 -std=gnu90 -std=gnu99 -"
+	.ascii	"fno-strict-aliasing -fno-common -fshort-wchar -fno-asynchron"
+	.ascii	"ous-unwind-tables -fno-pic -fno-delete-null-pointer-check"
+	.string	"s -fstack-protector-strong -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -fno-strict-overflow -fno-merge-all-constants -fmerge-constants -fstack-check=no -fconserve-stack -fstack-protector-strong -fstack-clash-protection"
 .LASF15:
 	.string	"DMA_TO_DEVICE"
 .LASF20:
 	.string	"kernel_read_file_str"
-.LASF18:
-	.ascii	"GNU C89 11.5.0 -mlittle-endian -mgeneral-regs-only -mpc-rela"
-	.ascii	"tive-literal-loads -mabi=lp64 -g -O2 -std=gnu90 -fno-strict-"
-	.ascii	"aliasing -fno-common -fshort-wchar -fno-asynchronous-unwind-"
-	.ascii	"tables -fno-pic -fno-delete-null-pointer-check"
-	.string	"s -fstack-protector-strong -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -fno-strict-overflow -fno-merge-all-constants -fmerge-constants -fstack-check=no -fconserve-stack -fstack-protector-strong -fstack-clash-protection"
 .LASF3:
 	.string	"unsigned char"
 .LASF22:
@@ -927,5 +927,5 @@ main:
 	.string	"/root/kbuild"
 .LASF0:
 	.string	"arch/arm64/kernel/asm-offsets.c"
-	.ident	"GCC: (Ubuntu 11.5.0-11ubuntu2.1) 11.5.0"
+	.ident	"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0"
 	.section	.note.GNU-stack,"",@progbits

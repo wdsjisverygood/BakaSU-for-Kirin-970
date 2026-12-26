@@ -14,9 +14,15 @@
 #include <linux/exportfs.h>
 #ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
-#endif
+#endif // #ifdef CONFIG_KSU_SUSFS
 
 #include "inotify/inotify.h"
+#ifdef CONFIG_INOTIFY_USER
+static inline u32 inotify_mark_user_mask(struct fsnotify_mark *mark)
+{
+	return mark->mask & IN_ALL_EVENTS;
+}
+#endif
 #include "../fs/mount.h"
 
 #if defined(CONFIG_PROC_FS)
@@ -25,9 +31,8 @@
 
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 extern bool susfs_is_inode_sus_kstat(struct inode *inode, bool *out_is_fuse);
-extern void susfs_sus_kstat_spoof_inotify_fdinfo(unsigned long *out_target_ino,
-			dev_t *out_target_dev);
-#endif
+extern void susfs_sus_kstat_spoof_inotify_fdinfo(unsigned long *out_target_ino, dev_t *out_target_dev);
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 
 #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 static void show_fdinfo(struct seq_file *m, struct file *f,
@@ -38,7 +43,7 @@ static void show_fdinfo(struct seq_file *m, struct file *f,
 static void show_fdinfo(struct seq_file *m, struct file *f,
 			void (*show)(struct seq_file *m,
 				     struct fsnotify_mark *mark))
-#endif /* #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT) */
+#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 {
 	struct fsnotify_group *group = f->private_data;
 	struct fsnotify_mark *mark;
@@ -49,7 +54,7 @@ static void show_fdinfo(struct seq_file *m, struct file *f,
 		show(m, mark, f);
 #else
 		show(m, mark);
-#endif /* #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT) */
+#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 		if (seq_has_overflowed(m))
 			break;
 	}
@@ -95,7 +100,7 @@ static void show_mark_fhandle(struct seq_file *m, struct inode *inode)
 static void inotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark, struct file *file)
 #else
 static void inotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
-#endif /* #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT) */
+#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 {
 	struct inotify_inode_mark *inode_mark;
 	struct inode *inode;
@@ -110,37 +115,32 @@ static void inotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 		if (susfs_is_current_app_uid()) {
 			bool is_fuse = false;
-
 			if (susfs_is_inode_sus_kstat(inode, &is_fuse)) {
 				unsigned long ino = inode->i_ino;
 				dev_t dev = inode->i_sb->s_dev;
-
 				susfs_sus_kstat_spoof_inotify_fdinfo(&ino, &dev);
 				seq_printf(m, "inotify wd:%x ino:%lx sdev:%x mask:%x ignored_mask:0 ",
 						inode_mark->wd, ino, dev,
-						mark->mask & IN_ALL_EVENTS);
+						inotify_mark_user_mask(mark));
 				show_mark_fhandle(m, inode);
 				seq_putc(m, '\n');
 				iput(inode);
 				return;
 			}
 		}
-#endif
-
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 		if (likely(susfs_is_current_proc_umounted())) {
 			struct mount *mnt = real_mount(file->f_path.mnt);
-
 			if (mnt->mnt_id >= DEFAULT_KSU_MNT_ID) {
 				struct path path;
 				char *pathname = kmalloc(PAGE_SIZE, GFP_KERNEL);
 				char *dpath;
-
 				if (!pathname) {
 					goto orig_flow;
 				}
 				dpath = d_path(&file->f_path, pathname, PAGE_SIZE);
-				if (!dpath) {
+				if (IS_ERR_OR_NULL(dpath)) {
 					goto out_kfree;
 				}
 				if (kern_path(dpath, 0, &path)) {
@@ -150,9 +150,8 @@ static void inotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
 					goto out_path_put;
 				}
 				seq_printf(m, "inotify wd:%x ino:%lx sdev:%x mask:%x ignored_mask:0 ",
-						inode_mark->wd, d_backing_inode(path.dentry)->i_ino,
-						d_backing_inode(path.dentry)->i_sb->s_dev,
-						mark->mask & IN_ALL_EVENTS);
+						inode_mark->wd, d_backing_inode(path.dentry)->i_ino, d_backing_inode(path.dentry)->i_sb->s_dev,
+						inotify_mark_user_mask(mark));
 				show_mark_fhandle(m, d_backing_inode(path.dentry));
 				seq_putc(m, '\n');
 				path_put(&path);
@@ -166,7 +165,7 @@ out_kfree:
 			}
 		}
 orig_flow:
-#endif
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 		/*
 		 * IN_ALL_EVENTS represents all of the mask bits
 		 * that we expose to userspace.  There is at
@@ -193,11 +192,10 @@ void inotify_show_fdinfo(struct seq_file *m, struct file *f)
 #ifdef CONFIG_FANOTIFY
 
 #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
-static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark,
-			struct file *file __maybe_unused)
+static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark, struct file *file)
 #else
 static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
-#endif /* #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT) */
+#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 {
 	unsigned int mflags = 0;
 	struct inode *inode;
